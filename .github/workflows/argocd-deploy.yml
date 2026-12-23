@@ -32,7 +32,7 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Set manifest deployment
         id: manifest
@@ -123,7 +123,7 @@ jobs:
     runs-on: [self-hosted]
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       
       - name: Set Context
         run: sudo kubectl config use-context ${{ needs.define.outputs.clusterContext }}
@@ -138,7 +138,7 @@ jobs:
           node-version: '12'
           
       - name: Checkout Private Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: github_organization/repo_name
           ref: "branch_name"
